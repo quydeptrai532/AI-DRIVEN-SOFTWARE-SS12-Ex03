@@ -59,3 +59,14 @@ test('split: tên ghi tay "bình " vẫn là Bình', () => {
 test('split: ngày không có món nào thì trả mảng rỗng', () => {
   assert.deepStrictEqual(splitBill([], 0), []);
 });
+
+test('split: ngày miễn ship thì mỗi người chỉ trả tiền món', () => {
+  const orders = [
+    { name: 'Linh', dish: 'Cơm gà xối mỡ', price: 35000 },
+    { name: 'Bình', dish: 'Cơm rang dưa bò', price: 40000 },
+  ];
+  assert.deepStrictEqual(splitBill(orders, 0), [
+    { name: 'Linh', amount: 35000 },
+    { name: 'Bình', amount: 40000 },
+  ]);
+});
